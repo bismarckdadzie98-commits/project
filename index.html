@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EMS - The E-Millenial Store</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-row">
+        <a href="#intro" class="logo">EMS<span>.</span></a>
+
+        <nav>
+            <a href="#intro">Intro</a>
+            <a href="#about">About</a>
+            <a href="#shop">Shop</a>
+        </nav>
+
+        <button class="cart-btn" id="cartBtn">
+            🛒 Cart (<span id="cartCount">0</span>)
+        </button>
+    </div>
+</header>
+
+<section class="intro" id="intro">
+    <div class="intro-content">
+        <div>
+            <h1>THE<br>E-MILLENIAL<br>STORE</h1>
+            <p>Discover the latest gadgets at amazing prices.</p>
+            <a href="#shop" class="hero-btn">SHOP NOW</a>
+        </div>
+
+        <img src="images/heroImage.png" alt="Gadgets" class="hero-img">
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>ABOUT US</h2>
+    <p>
+        E-Millenial Store is an online gadget store designed
+        for Millennials and Gen-Z. We offer mobile phones,
+        laptops, smartwatches, gaming devices and other
+        exciting technology products.
+    </p>
+</section>
+
+<section class="shop" id="shop">
+    <h2>OUR GADGETS</h2>
+    <div class="product-grid" id="productGrid">
+    <img src="product1.png" alt="Gadgets" class="product1-img">
+    <img src="product2.png" alt="Gadgets" class="product2-img">
+    <img src="product3.png" alt="Gadgets" class="product3-img">
+    <img src="product4.png" alt="Gadgets" class="product4-img">
+    <img src="product5.png" alt="Gadgets" class="product5-img">
+    <img src="product6.png" alt="Gadgets" class="product6-img">
+    </div>
+</section>
+
+<footer>
+    <h2>EMS.</h2>
+    <p>Designed and Crafted by a Frontend Ninja</p>
+    <p>© 2026 E-Millenial Store. All rights reserved.</p>
+</footer>
+
+<!-- SHOPPING CART -->
+<div class="overlay" id="cartOverlay" hidden>
+    <div class="modal">
+
+        <button class="close" id="closeCart">&times;</button>
+
+        <h2>YOUR SHOPPING CART</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>S/N</th>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cartItems"></tbody>
+            </table>
+        </div>
+
+        <form id="checkoutForm">
+            <h3>Customer Information</h3>
+
+            <input type="text" id="custName"
+                   placeholder="Your Name">
+
+            <small id="nameError"></small>
+
+            <input type="email" id="custEmail"
+                   placeholder="Your Email">
+
+            <small id="emailError"></small>
+
+            <input type="tel" id="custPhone"
+                   placeholder="Your Phone Number">
+
+            <small id="phoneError"></small>
+        </form>
+
+        <h3 class="total-label">Total Amount</h3>
+
+        <h2 id="cartTotal">GH₵0.00</h2>
+
+        <div class="modal-actions">
+            <button class="continue-btn" id="continueBtn">
+                Continue Shopping
+            </button>
+
+            <button class="checkout-btn" id="checkoutBtn">
+                Checkout
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ORDER SUCCESS SUMMARY -->
+<div class="overlay" id="summaryModal" hidden>
+    <div class="modal summary">
+
+        <div class="success-icon">✓</div>
+
+        <h2 id="summaryHeader">Thank You!</h2>
+
+        <h3>Your Order Summary</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>S/N</th>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+
+            <tbody id="summaryItems"></tbody>
+        </table>
+
+        <button id="okBtn" class="checkout-btn">OK</button>
+
+    </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<!-- Paystack Ghana checkout -->
+<script src="https://js.paystack.co/v2/inline.js"></script>
+
+<script src="javascript"></script>
+
+</body>
+</html>
